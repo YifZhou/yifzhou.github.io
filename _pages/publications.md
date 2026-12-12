@@ -78,8 +78,8 @@ comments: false
       <h2 id="full-publication-list">Browse the full publication list.</h2>
       <p>As of December 12, 2026, the CV lists {{ site.data.publication_links.published }} published papers and {{ site.data.publication_links.accepted }} accepted manuscripts. The published papers include {{ site.data.publication_links.first_author }} first-author and {{ site.data.publication_links.mentee_led }} mentee-led papers. Research notes, preprints, and white papers are listed separately. The curated ADS search covers all {{ site.data.publication_links.indexed }} indexed CV records.</p>
       <div class="button-row">
-        <a class="site-button" href="{{ site.data.publication_links.ads | escape }}">Browse publications in ADS</a>
         <a class="site-button" href="{{ site.data.publication_links.library | escape }}">My ADS library</a>
+        <a class="site-button" href="{{ site.data.publication_links.ads | escape }}">Search indexed CV records</a>
         <a class="site-button" href="{{ base_path }}/files/cv.pdf">Download the complete CV</a>
       </div>
     </div>
