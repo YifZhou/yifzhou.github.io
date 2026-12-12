@@ -16,8 +16,26 @@ comments: false
   <header class="page-intro">
     <p class="eyebrow">People</p>
     <h1>Our group</h1>
-    <p class="lead">We study planet formation and planetary atmospheres at the University of Virginia. Our work combines astronomical observations, data analysis, and physical models.</p>
+    <nav class="article-links" aria-label="On this page">
+      <a href="#postdocs">Postdocs</a>
+      <a href="#graduate-students">Graduate students</a>
+      <a href="#undergraduate-researchers">Undergraduates</a>
+      <a href="#recent-mentees">Alumni</a>
+      <a href="#group-photos">Photos</a>
+      <a href="#prospective-students">Prospective students</a>
+    </nav>
   </header>
+
+  <section class="group-lead" aria-labelledby="principal-investigator">
+    <img src="{{ base_path }}/images/{{ site.author.avatar }}" width="1024" height="768" alt="Yifan Zhou overlooking a mountain lake">
+    <div>
+      <p class="card-kicker">Principal investigator</p>
+      <h2 id="principal-investigator">{{ site.name }}</h2>
+      <p>Assistant Professor of Astronomy, University of Virginia</p>
+      <p>I study how planets grow and how their atmospheres change. My group uses repeated observations to measure how gas falls onto young planets and how clouds and chemistry shape the light we see.</p>
+      {% include profile-links.html %}
+    </div>
+  </section>
 
   <section class="people-section" aria-labelledby="postdocs">
     <h2 id="postdocs">Postdoctoral researchers</h2>
@@ -28,6 +46,7 @@ comments: false
           <p class="person-role">Postdoctoral researcher · 2024–present</p>
           <h3>Arthur Adams</h3>
           <p>Arthur uses spectra and atmospheric models to study the properties and variability of planetary-mass companions.</p>
+          <p><a href="{{ base_path }}/deep-dive/2m1207-changing-atmosphere/">Read Arthur’s JWST study of 2M1207</a></p>
         </div>
       </article>
       <article class="person-card">
@@ -50,6 +69,7 @@ comments: false
           <p class="person-role">Graduate student · 2024–present</p>
           <h3>Daphne Broski-Laing</h3>
           <p>Daphne uses JWST to measure how the spectra of irradiated brown dwarfs change across their day and night sides.</p>
+          <p><a href="{{ base_path }}/deep-dive/ztf0038-day-and-night/">Read Daphne’s study of ZTF0038B</a></p>
         </div>
       </article>
       <article class="person-card">
@@ -184,18 +204,17 @@ comments: false
     </div>
   </section>
 
-  <section class="people-section" id="postdoctoral-opportunities" aria-labelledby="postdoctoral-opportunities-title">
-    <h2 id="postdoctoral-opportunities-title">Postdoctoral opportunities</h2>
-    <p>UVA's Interconnected Cosmos Initiative (ICI) is recruiting postdoctoral researchers for interdisciplinary projects with two mentors. I welcome inquiries from applicants interested in planet formation and planetary atmospheres who would like to develop a project connecting these topics with another discipline.</p>
-    <p>Review begins <strong>December 1, 2026</strong>, and positions remain open until filled. Please <a href="mailto:{{ site.author.email }}">contact me</a> to discuss research interests and potential collaborations. See the <a href="https://aas.org/jobregister/ad/0b580e59">official ICI advertisement</a> for eligibility, application materials, and the application link.</p>
-  </section>
-
   <section class="people-section" id="prospective-students" aria-labelledby="prospective-students-title">
     <h2 id="prospective-students-title">Prospective students</h2>
+    <p class="mentoring-intro">I work with students to turn a question into a measurement. We discuss what the data show, which assumptions matter, and how to test other explanations. As students learn the methods, I encourage them to take the lead in deciding what to investigate next.</p>
     <div class="summary-grid summary-grid--wide">
       <article class="summary-card">
-        <h3>Science</h3>
-        <p>Our projects address gas accretion onto young planets, clouds and chemistry in atmospheres, and methods for observing faint companions. The research pages and Deep Dive articles describe recent examples.</p>
+        <h3>Student projects</h3>
+        <p>See how <a href="{{ base_path }}/deep-dive/miri-wide-orbit-planets/">Yihan searched JWST images for planets</a> and how <a href="{{ base_path }}/deep-dive/gray-brown-dwarf-variability/">Maddie used Hubble spectra to study brown dwarf weather</a>.</p>
+      </article>
+      <article class="summary-card">
+        <h3>Research questions</h3>
+        <p>How do we detect a faint planet beside a bright star? What can we learn from a changing spectrum? Explore our <a href="{{ base_path }}/research/">research themes</a> to find a question that interests you.</p>
       </article>
       <article class="summary-card">
         <h3>Preparation</h3>

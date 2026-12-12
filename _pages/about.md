@@ -6,79 +6,113 @@ excerpt: "How planets form and how their atmospheres change."
 description: "Yifan Zhou is an astronomer at the University of Virginia studying how planets form and how their atmospheres change."
 author_profile: false
 sitemap: true
+featured:
+  - url: /deep-dive/beta-pic-b-rotation/
+    headline: A nine-hour day on β Pictoris b
+    finding: We measured how fast this giant planet spins by tracking its brightness in two infrared bands with JWST.
+  - url: /deep-dive/ztf0038-day-and-night/
+    headline: How heat moves on ZTF0038B
+    finding: JWST spectra show that little heat travels from the day side to the night side. An asymmetry in carbon dioxide absorption remains unexplained.
+  - url: /deep-dive/pds70c-variable-accretion/
+    headline: A growing planet brightens
+    finding: Hubble saw stronger hydrogen-alpha emission from PDS 70 c in 2024 than in 2020, suggesting a change in how fast the planet was gathering gas.
 ---
 
 {% include base_path %}
 
-  <section class="home-hero" aria-labelledby="home-hero-title">
-    <div class="home-hero__inner">
-      <div class="home-hero__copy">
-        <p class="eyebrow">Observational astronomy at UVA</p>
-        <h1 id="home-hero-title">How planets form and change.</h1>
-        <p class="home-hero__lead">I am an astronomer at the University of Virginia. My group uses Hubble, JWST, and ground-based telescopes to study how planets grow and how clouds, chemistry, and heat shape their atmospheres.</p>
-        <div class="button-row">
-          <a class="site-button" href="{{ base_path }}/research/">Explore the research</a>
-          <a class="site-button site-button--light" href="{{ base_path }}/group/#prospective-students">For prospective students</a>
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="home-hero__inner">
+    <div class="home-hero__copy">
+      <div class="home-identity">
+        <div class="home-portrait">
+          <img src="{{ base_path }}/images/{{ site.author.avatar }}" width="1024" height="768" alt="Yifan Zhou">
+        </div>
+        <div>
+          <h1 id="home-hero-title">{{ site.name }}</h1>
+          <p>Assistant Professor of Astronomy<br>University of Virginia</p>
         </div>
       </div>
-      <div class="home-hero__media">
-        <img src="{{ base_path }}/images/home-hero.png" width="1536" height="1024" alt="Artist's concept of a young planet collecting gas, a brown dwarf with a hot dayside and cool nightside, and a space telescope observing a distant planet">
+      <p class="home-hero__lead">I study how planets form and how their atmospheres change. My group uses Hubble, JWST, and ground-based telescopes to watch planets grow, measure how fast they spin, and track their weather.</p>
+      {% include profile-links.html %}
+      <div class="button-row">
+        <a class="site-button" href="#discoveries">Featured discoveries</a>
+        <a class="site-button site-button--light" href="{{ base_path }}/group/#prospective-students">Prospective students</a>
       </div>
     </div>
-    <p class="hero-caption">Artist's concept of a growing planet, an irradiated brown dwarf, and JWST observations of a distant planet.</p>
-  </section>
+    <picture class="home-hero__media">
+      <source type="image/webp" srcset="{{ base_path }}/images/home-hero-768.webp 768w, {{ base_path }}/images/home-hero-1536.webp 1536w" sizes="(max-width: 900px) 100vw, (max-width: 1440px) 52vw, 749px">
+      <img src="{{ base_path }}/images/home-hero.png" width="1536" height="1024" fetchpriority="high" alt="Artist’s illustration of a forming planet, a brown dwarf heated by a white dwarf, and a space telescope tracking a planet’s brightness.">
+    </picture>
+  </div>
+</section>
 
 <div class="home-page">
-  <section class="site-content" aria-labelledby="research-at-a-glance">
+  <section class="site-content" aria-labelledby="discoveries">
     <div class="section-heading">
-      <h2 id="research-at-a-glance">Research at a glance</h2>
-      <p>We observe planets and brown dwarfs over time to measure changes in their accretion, brightness, and spectra.</p>
+      <h2 id="discoveries">Featured discoveries</h2>
+      <a class="card-link" href="{{ base_path }}/deep-dive/">All Deep Dive articles</a>
     </div>
     <div class="research-grid">
-      <article class="research-card">
-        <img class="research-card__image" src="{{ base_path }}/images/accretion_art.jpg" width="985" height="554" alt="Artist's concept of a young planet accreting material from a surrounding disk">
-        <div class="research-card__body">
-          <p class="card-kicker">Planet formation</p>
-          <h3>How young planets grow</h3>
-          <p>We measure the light released as gas falls onto young planets. Repeated observations reveal how this process changes.</p>
-          <a class="card-link" href="{{ base_path }}/research/accretion/">Read about accretion</a>
-        </div>
-      </article>
-      <article class="research-card">
-        <img class="research-card__image research-card__image--figure" src="{{ base_path }}/images/ztf0038-phase-curve.png" width="1231" height="689" alt="ZTF0038B's measured phase curve and the day-night viewing geometry from Broski-Laing et al. (2026)">
-        <div class="research-card__body">
-          <p class="card-kicker">Irradiated worlds</p>
-          <h3>Irradiated brown dwarfs</h3>
-          <p>We follow brown dwarfs around white dwarfs to measure how external heating changes their day- and nightside atmospheres.</p>
-          <a class="card-link" href="{{ base_path }}/research/irradiated-worlds/">Read about irradiated worlds</a>
-        </div>
-      </article>
-      <article class="research-card">
-        <img class="research-card__image" src="{{ base_path }}/images/2M1207b_JWST.png" width="1024" height="768" alt="Illustration of time-resolved JWST observations of a directly imaged planet">
-        <div class="research-card__body">
-          <p class="card-kicker">JWST observations</p>
-          <h3>Changing planetary atmospheres</h3>
-          <p>We measure planetary rotation and atmospheric variability, including the nine-hour rotation of β Pictoris b.</p>
-          <a class="card-link" href="{{ base_path }}/research/time-domain-imaging/">Read about the methods</a>
-        </div>
-      </article>
+      {% for feature in page.featured %}
+        {% assign story = site.deep_dives | where: "url", feature.url | first %}
+        <article class="research-card">
+          <img class="research-card__image research-card__image--figure" src="{{ base_path }}/images/{{ story.social_image }}" width="{{ story.figure_width }}" height="{{ story.figure_height }}" alt="{{ story.figure_alt | escape }}" loading="lazy">
+          <div class="research-card__body">
+            <p class="card-kicker">{{ story.paper_authors }} · {{ story.paper_year }}</p>
+            <h3>{{ feature.headline }}</h3>
+            <p>{{ feature.finding }}</p>
+            <a class="card-link" href="{{ base_path }}{{ story.url }}">Read the Deep Dive<span class="visually-hidden"> — {{ feature.headline | escape }}</span></a>
+          </div>
+        </article>
+      {% endfor %}
     </div>
   </section>
 
-  <section class="split-band" aria-labelledby="student-inquiry">
-    <div>
-      <p class="eyebrow">Prospective students</p>
-      <h2 id="student-inquiry">Interested in working with us?</h2>
-      <p>I welcome inquiries from students interested in planet formation, planetary atmospheres, or astronomical observations. Please tell me about your interests, background, and when you hope to begin.</p>
-      <div class="button-row">
-        <a class="site-button" href="mailto:{{ site.author.email }}">Send an inquiry</a>
-        <a class="site-button site-button--light" href="{{ base_path }}/group/#prospective-students">How to prepare</a>
-        <a class="site-button site-button--light" href="{{ base_path }}/group/#postdoctoral-opportunities">ICI postdoctoral opportunities</a>
+  <section class="site-content home-themes" aria-labelledby="research-at-a-glance">
+    <div class="section-heading">
+      <h2 id="research-at-a-glance">Research themes</h2>
+      <a class="card-link" href="{{ base_path }}/research/">Research overview</a>
+    </div>
+    <div class="research-grid">
+      <div>
+        <h3><a href="{{ base_path }}/research/accretion/">Planet formation</a></h3>
+        <p>How do young planets gather gas from the disks around their stars?</p>
+      </div>
+      <div>
+        <h3><a href="{{ base_path }}/research/irradiated-worlds/">Irradiated atmospheres</a></h3>
+        <p>How does intense starlight change the temperature and chemistry of a brown dwarf?</p>
+      </div>
+      <div>
+        <h3><a href="{{ base_path }}/research/time-domain-imaging/">Imaging and variability</a></h3>
+        <p>What can changes in a planet’s light reveal about clouds and rotation?</p>
       </div>
     </div>
-    <div class="split-band__aside">
-      <p>Our projects involve images, spectra, physical models, and scientific computing. The research pages and Deep Dive articles offer a starting point for learning about our work.</p>
+  </section>
+
+  <section class="home-group" aria-labelledby="student-inquiry">
+    <img src="{{ base_path }}/images/group-on-the-lawn-2025.jpg" width="1024" height="768" loading="lazy" alt="Our group on the UVA Lawn in April 2025">
+    <div>
+      <h2 id="student-inquiry">Our group at UVA</h2>
+      <p>Our students and postdocs work with images, spectra, and physical models. I welcome inquiries from students interested in planet formation and planetary atmospheres.</p>
+      <div class="button-row">
+        <a class="site-button" href="{{ base_path }}/group/">Meet the group</a>
+        <a class="site-button site-button--light" href="{{ base_path }}/group/#prospective-students">How to get involved</a>
+      </div>
     </div>
+  </section>
+
+  <section class="site-content" aria-labelledby="latest-news">
+    <div class="section-heading">
+      <h2 id="latest-news">Latest news</h2>
+      <a class="card-link" href="{{ base_path }}/news/">All news</a>
+    </div>
+    {% assign updates = site.data.news | sort: "date" | reverse %}
+    {% for item in updates limit:3 %}
+      <a class="home-update" href="{{ base_path }}/news/#{{ item.slug }}">
+        <time datetime="{{ item.date }}">{{ item.period }}</time>
+        <span>{{ item.title | escape }}</span>
+      </a>
+    {% endfor %}
   </section>
 
   <section class="site-content" aria-labelledby="teaching-preview">
@@ -104,23 +138,5 @@ sitemap: true
       </article>
     </div>
     <p class="button-row"><a class="card-link" href="{{ base_path }}/teaching/">See teaching overview</a></p>
-  </section>
-
-  <section class="site-content" aria-labelledby="recent-results">
-    <div class="section-heading">
-      <h2 id="recent-results">Selected recent results</h2>
-      <p>Read the science behind three recent papers from our group.</p>
-    </div>
-    <div class="results-grid">
-      {% assign recent_stories = site.deep_dives | sort: "paper_order" | reverse %}
-      {% for story in recent_stories limit:3 %}
-      <article class="result-card">
-        <p class="card-kicker">{{ story.paper_year }} · {{ story.paper_authors }}</p>
-        <h3>{{ story.title }}</h3>
-        <p class="result-card__source"><a href="{{ base_path }}{{ story.url }}">Read the Deep Dive<span class="visually-hidden">: {{ story.title }}</span></a></p>
-      </article>
-      {% endfor %}
-    </div>
-    <p class="button-row"><a class="card-link" href="{{ base_path }}/deep-dive/">All Deep Dive articles</a><a class="card-link" href="{{ base_path }}/news/">Group news</a></p>
   </section>
 </div>

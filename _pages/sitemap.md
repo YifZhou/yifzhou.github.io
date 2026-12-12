@@ -1,37 +1,39 @@
 ---
-layout: archive
+layout: single
 title: "Sitemap"
 permalink: /sitemap/
-author_profile: true
+author_profile: false
+hide_page_title: true
+share: false
+comments: false
+description: "Browse Yifan Zhou’s research, Deep Dive articles, people, news, teaching, publications, and CV."
 ---
 
 {% include base_path %}
 
-A list of all the posts and pages found on the site. For you robots out there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
-
-<h2>Pages</h2>
-{% for post in site.pages %}
-  {% include archive-single.html %}
-{% endfor %}
-
-<h2>Posts</h2>
-{% for post in site.posts %}
-  {% include archive-single.html %}
-{% endfor %}
-
-{% capture written_label %}'None'{% endcapture %}
-
-{% for collection in site.collections %}
-{% unless collection.output == false or collection.label == "posts" %}
-  {% capture label %}{{ collection.label }}{% endcapture %}
-  {% if label != written_label %}
-  <h2>{{ label }}</h2>
-  {% capture written_label %}{{ label }}{% endcapture %}
-  {% endif %}
-{% endunless %}
-{% for post in collection.docs %}
-  {% unless collection.output == false or collection.label == "posts" %}
-  {% include archive-single.html %}
-  {% endunless %}
-{% endfor %}
-{% endfor %}
+<div class="editorial-page">
+  <header class="page-intro">
+    <h1>Sitemap</h1>
+  </header>
+  <h2>Pages</h2>
+  <ul>
+    <li><a href="{{ base_path }}/">Home</a></li>
+    {% for link in site.data.navigation.main %}
+      <li><a href="{{ base_path }}{{ link.url }}">{{ link.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+  <h2>Research themes</h2>
+  <ul>
+    {% for theme in site.research %}
+      <li><a href="{{ base_path }}{{ theme.url }}">{{ theme.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+  <h2>Deep Dive articles</h2>
+  <ul>
+    {% assign stories = site.deep_dives | sort: "paper_order" | reverse %}
+    {% for story in stories %}
+      <li><a href="{{ base_path }}{{ story.url }}">{{ story.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ base_path }}/sitemap.xml">XML sitemap</a></p>
+</div>

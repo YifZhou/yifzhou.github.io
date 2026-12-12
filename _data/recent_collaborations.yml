@@ -1,20 +1,20 @@
-# Bibliographic metadata verified with NASA ADS on 2026-10-30.
-# Acceptance status checked against arXiv comments and journal correspondence.
+# Bibliographic metadata verified with NASA ADS on 2026-12-12.
+# Acceptance status checked against author comments on arXiv.
 # These collaborations are separate from the group-led Deep Dive selection.
 - authors: Manjavacas et al.
   title: "Multi-Epoch Stability in the Rotational Modulation of the Planetary-Mass Companion Ross 458C"
-  period: September 2026
-  order: 20260900
-  journal: The Astrophysical Journal Letters
-  status: Accepted for publication
-  bibcode: 2026arXiv260922072M
+  period: November 2026
+  order: 20261100
+  journal: "The Astrophysical Journal Letters, 1011, L37"
+  status: Refereed paper
+  bibcode: 2026ApJ..1011L..37M
 - authors: Jiang et al.
   title: "Deep Hα Imaging Survey of IC 348 with the Hubble Space Telescope. I. Accretion Properties of Stellar and Substellar Objects"
   period: October 2026
   order: 20261028
   journal: "The Astronomical Journal, 172, 286"
   status: Refereed paper
-  bibcode: 2026arXiv260905620J
+  bibcode: 2026AJ....172..286J
   publication_url: https://doi.org/10.3847/1538-3881/aea84d
 - authors: Wu et al.
   title: "Mid-infrared Imaging of SR 12 c with JWST/MIRI: Grain Growth in an Evolved Circumplanetary Disk"
@@ -25,11 +25,11 @@
   bibcode: 2026ApJ..1010..174W
 - authors: Whiteford et al.
   title: "The JWST Early Release Science Program for Direct Observations of Exoplanetary Systems VIII: patchy forsterite and enstatite clouds in the atmosphere of VHS 1256 b, retrieval lessons learned and outlook to the future"
-  period: August 2026
-  order: 20260800
-  journal: The Astrophysical Journal Letters
-  status: Accepted for publication
-  bibcode: 2026arXiv260806583W
+  period: December 2026
+  order: 20261200
+  journal: "The Astrophysical Journal Letters, 1012, L30"
+  status: Refereed paper
+  bibcode: 2026ApJ..1012L..30W
 - authors: Finley et al.
   title: "Ultraviolet Imaging of SR 12 c with HST/WFC3: Accretion and Variability of a Giant Planet at the End Stages of Growth"
   period: August 2026
@@ -58,13 +58,6 @@
   journal: "The Astrophysical Journal Letters, 1009, L40"
   status: Refereed paper
   bibcode: 2026ApJ..1009L..40D
-- authors: Wagner et al.
-  title: "A Scalable Path to Astrometric Exomoon Discoveries with the Nautilus Space Observatory"
-  period: June 2026
-  order: 20260600
-  journal: arXiv e-prints
-  status: Preprint
-  bibcode: 2026arXiv260628523W
 - authors: O'Toole et al.
   title: "Disentangling auroral-, cloud-, and magnetic spot-driven variability in three early L dwarfs with HST/WFC3"
   period: May 2026
@@ -74,14 +67,43 @@
   bibcode: 2026A&A...710A..22O
 - authors: Lai et al.
   title: "Dynamically Coupled Three-dimensional Cloud-Chemistry in Rapidly Rotating Irradiated Atmospheres: an Application to the Compact White Dwarf-Brown Dwarf system ZTFJ0038+2030"
-  period: October 2026
-  order: 20261013
-  journal: The Astrophysical Journal
-  status: Accepted for publication
-  bibcode: 2026arXiv261017714L
+  period: November 2026
+  order: 20261100
+  journal: "The Astrophysical Journal, 1011, 243"
+  status: Refereed paper
+  bibcode: 2026ApJ..1011..243L
 - authors: Jiang et al.
   title: "Searching for Circumplanetary Dust in the Cavity of the AB Aurigae Disk with ALMA"
-  period: October 2026
-  order: 20261027
-  journal: The Astrophysical Journal Letters
+  period: November 2026
+  order: 20261100
+  journal: "The Astrophysical Journal Letters, 1012, L5"
+  status: Refereed paper
+  bibcode: 2026ApJ..1012L...5J
+- authors: Shin et al.
+  title: "Dwarfs of Fire and Ice: UV-Irradiation-Driven Thermal Inversion, Disequilibrium Chemistry, and a Cloud-Free Atmosphere in a Strongly Irradiated Brown Dwarf Probed by JWST/NIRSpec Phase-Resolved Spectroscopy"
+  period: November 2026
+  order: 20261100
+  journal: The Astrophysical Journal
   status: Accepted for publication
+  bibcode: 2026arXiv261114703S
+- authors: Pavlicek et al.
+  title: "The Spectral and Orbital Characterization of Brown Dwarf-White Dwarf Systems"
+  period: November 2026
+  order: 20261100
+  journal: "Research Notes of the American Astronomical Society, 10, 319"
+  status: Research note (not peer reviewed)
+  bibcode: 2026RNAAS..10..319P
+- authors: Jiang et al.
+  title: "Deep Hα Imaging Survey of IC 348 with the Hubble Space Telescope: II. Demographics of Accreting Protoplanets on Wide Orbits"
+  period: December 2026
+  order: 20261209
+  journal: The Astronomical Journal
+  status: Accepted for publication
+  bibcode: 2026arXiv261215691J
+- authors: Bull et al.
+  title: "The Pressure-dependent Weather on the Cold, Planetary-mass Companion, Ross 458c"
+  period: December 2026
+  order: 20261207
+  journal: The Astronomical Journal
+  status: Accepted for publication
+  bibcode: 2026arXiv261212190B

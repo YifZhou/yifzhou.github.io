@@ -1,3 +1,31 @@
+# Dates for accepted papers are the first public arXiv postings.
+- date: "2026-12-09"
+  period: December 9, 2026
+  slug: ic348-accreting-planets
+  kind: Accepted manuscript
+  title: "How common are growing giant planets on wide orbits?"
+  summary: "Lillian Jiang and collaborators searched 229 members of the young cluster IC 348 for hydrogen-alpha emission from growing planets. The Hubble survey found a new brown dwarf companion and set a 95% upper limit of 5.2% on the fraction of stars hosting accreting planets of 5–13 Jupiter masses at 100–1,000 au. The Astronomical Journal has accepted the paper."
+  bibcode: 2026arXiv261215691J
+  related_url: /research/accretion/
+  related_label: Planet formation
+- date: "2026-12-07"
+  period: December 7, 2026
+  slug: ross-458c-weather
+  kind: Accepted manuscript
+  title: "JWST tracks weather at different depths on Ross 458c"
+  summary: "Jared Bull and collaborators followed Ross 458c for 16.6 hours with JWST. Its brightness varied in three distinct patterns across infrared wavelengths, likely tracing different pressures in the atmosphere. Both patchy clouds and hot spots could contribute. The Astronomical Journal has accepted the paper."
+  bibcode: 2026arXiv261212190B
+  related_url: /research/time-domain-imaging/
+  related_label: Atmospheric variability
+- date: "2026-11-10"
+  period: November 10, 2026
+  slug: sdss1411-irradiation
+  kind: Accepted manuscript
+  title: "A white dwarf heats the upper atmosphere of SDSS1411B"
+  summary: "Lael Shin and collaborators used JWST to follow a brown dwarf as it orbits a white dwarf. Their analysis of the spectra indicates that temperature rises with altitude on the dayside and that little of the absorbed energy reaches the nightside. The Astrophysical Journal has accepted the paper."
+  bibcode: 2026arXiv261114703S
+  related_url: /research/irradiated-worlds/
+  related_label: Irradiated brown dwarfs
 # Dates follow the public preprint postings.
 - date: "2026-10-26"
   period: October 26, 2026
@@ -9,12 +37,12 @@
   related_url: /research/irradiated-worlds/
   related_label: Irradiated brown dwarf research
 - date: "2026-10-13"
-  period: October 13, 2026
+  period: October 13, 2026 (preprint)
   slug: ztf0038-cloud-chemistry
-  kind: Accepted manuscript
+  kind: Publication
   title: "Three-dimensional models explore ZTF0038B's asymmetric chemistry"
-  summary: "Yanhong Lai and collaborators couple atmospheric circulation, clouds, and chemical reactions in models of ZTF0038B. Spatial variations in carbon monoxide and carbon dioxide offer a possible explanation for the observed carbon dioxide phase-curve asymmetry. The paper is accepted by The Astrophysical Journal."
-  bibcode: 2026arXiv261017714L
+  summary: "Yanhong Lai and collaborators couple atmospheric circulation, clouds, and chemical reactions in models of ZTF0038B. Spatial variations in carbon monoxide and carbon dioxide offer a possible explanation for the observed carbon dioxide phase-curve asymmetry. The paper is now published in The Astrophysical Journal."
+  bibcode: 2026ApJ..1011..243L
   related_url: /research/irradiated-worlds/
   related_label: Irradiated brown dwarf research
 # Use the documented event or publication month; do not invent a day.

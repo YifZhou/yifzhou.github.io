@@ -1,0 +1,24 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.name | xml_escape }} | Research news</title>
+    <link>{{ '/news/' | absolute_url | xml_escape }}</link>
+    <atom:link href="{{ '/feed.xml' | absolute_url | xml_escape }}" rel="self" type="application/rss+xml" />
+    <description>Research updates from {{ site.name | xml_escape }} and collaborators at the University of Virginia and beyond.</description>
+    {% assign updates = site.data.news | sort: "date" | reverse %}
+    {% for item in updates %}
+      {% assign item_url = '/news/' | absolute_url | append: '#' | append: item.slug %}
+      <item>
+        <title>{{ item.title | xml_escape }}</title>
+        <link>{{ item_url | xml_escape }}</link>
+        <guid isPermaLink="true">{{ item_url | xml_escape }}</guid>
+        <category>{{ item.kind | xml_escape }}</category>
+        <description>{{ item.period | xml_escape }} · {{ item.summary | xml_escape }}</description>
+      </item>
+    {% endfor %}
+  </channel>
+</rss>

@@ -84,7 +84,7 @@ analytics:
 # Site Author
 author:
   name             : "Dr. Yifan Zhou"
-  avatar           : "profile.jpg"
+  avatar           : "yifan-zhou.jpg"
   bio              : "Assistant Professor of Astronomy, University of Virginia"
   location         : "Charlottesville, VA, USA"
   employer         : 
@@ -126,6 +126,12 @@ include:
   - _pages
   - files
 exclude:
+  - _pages/Code.md
+  - _pages/archive-layout-with-content.md
+  - markdown_generator
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

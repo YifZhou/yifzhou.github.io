@@ -1,6 +1,16 @@
-# Verified with NASA ADS and the arXiv record on 2026-09-30.
+# Verified with NASA ADS and the arXiv record on 2026-12-12.
 - authors: Pascucci et al.
   title: "Nautilus Space Observatory: The Evolution of Planets and their Atmospheres"
   period: June 2026
   status: White paper
   bibcode: 2026arXiv260626214P
+- authors: Wagner et al.
+  title: "A Scalable Path to Astrometric Exomoon Discoveries with the Nautilus Space Observatory"
+  period: June 2026
+  status: White paper
+  bibcode: 2026arXiv260628523W
+- authors: Sutlieff et al.
+  title: "Prioritizing High-Precision Photometric Monitoring of Exoplanet and Brown Dwarf Companions with JWST — Strategic Exoplanet Initiatives with HST and JWST White Paper"
+  period: May 2024
+  status: White paper
+  bibcode: 2024arXiv240501605S
