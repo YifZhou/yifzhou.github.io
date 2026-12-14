@@ -2,14 +2,26 @@
    Yifan Zhou site layer
    ========================================================================== */
 
-$site-ink: #102238;
-$site-navy: #071a2f;
-$site-muted: #526274;
-$site-paper: #f7f4ed;
-$site-card: #fffdf8;
-$site-orange: #a94d20;
-$site-teal: #0f6b6c;
-$site-line: #d9d5cc;
+// UVA primary, tint and web colors: https://brand.virginia.edu/design-assets/colors
+$site-navy: #232d4b;
+$site-orange: #e57200;
+$site-orange-tint: #f9dcbf;
+$site-link: #495e9d;
+$site-muted: #666;
+$site-paper: #f1f1ef;
+$site-card: #fff;
+$site-line: #dadada;
+
+// UVA's open-source Franklin Gothic match, from @fontsource-variable/libre-franklin 5.3.1.
+@each $style in normal, italic {
+  @font-face {
+    font-family: "Libre Franklin";
+    font-style: $style;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/libre-franklin/libre-franklin-latin-wght-#{$style}.woff2") format("woff2");
+  }
+}
 
 html {
   background: $site-paper;
@@ -19,8 +31,7 @@ html {
 body {
   padding-bottom: 0;
   background: $site-paper;
-  color: $site-ink;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: $site-navy;
   line-height: 1.65;
 }
 
@@ -30,24 +41,38 @@ h3,
 h4,
 h5,
 h6 {
-  color: $site-ink;
-  font-family: Georgia, "Times New Roman", serif;
+  color: $site-navy;
+  font-weight: 680;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 a {
-  color: $site-teal;
+  color: $site-link;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
 a:focus,
 button:focus,
 .btn:focus {
-  outline: 3px solid $site-orange;
+  outline: 3px solid $site-link;
   outline-offset: 4px;
 }
 
+.home-hero a:focus,
+.home-group a:focus,
+.split-band a:focus,
+.page__footer a:focus {
+  outline-color: $site-orange;
+}
+
 .masthead {
-  background: rgba(247, 244, 237, 0.96);
+  background: $site-card;
   border-bottom: 1px solid $site-line;
   animation: none;
 }
@@ -65,9 +90,13 @@ button:focus,
 .greedy-nav a {
   // Menu widths must settle immediately when links move into the dropdown.
   transition-property: color, background-color;
-  color: $site-ink;
+  color: $site-navy;
   font-size: 0.9rem;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+.greedy-nav a:hover {
+  color: $site-link;
 }
 
 .greedy-nav .visible-links li:first-child a {
@@ -76,9 +105,9 @@ button:focus,
 
 .greedy-nav .visible-links li:first-child a,
 .masthead__menu-item--lg a {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
 }
 
 .greedy-nav .visible-links a:before {
@@ -87,9 +116,12 @@ button:focus,
 }
 
 .greedy-nav a[aria-current="page"] {
-  color: $site-orange;
-  text-decoration: underline;
+  text-decoration: underline $site-orange 3px;
   text-underline-offset: 0.35em;
+}
+
+.greedy-nav .visible-links a[aria-current="page"]:before {
+  display: none;
 }
 
 .greedy-nav button {
@@ -103,6 +135,41 @@ button:focus,
 .greedy-nav .hidden-links {
   border-color: $site-line;
   background: $site-card;
+}
+
+.greedy-nav .hidden-links a:hover {
+  color: $site-navy;
+  background: $site-paper;
+}
+
+.pagination--pager {
+  color: $site-link;
+  background: $site-card;
+  border-color: $site-line;
+}
+
+.pagination--pager:hover {
+  color: $site-navy;
+  text-decoration: underline;
+}
+
+.pagination--pager.disabled {
+  color: $site-muted;
+  background: transparent;
+  font-weight: 400;
+}
+
+.author__urls li {
+  white-space: normal;
+}
+
+.author__urls-wrapper .btn--inverse {
+  color: $site-navy !important;
+}
+
+.author__urls-wrapper .btn--inverse:hover {
+  color: $site-card !important;
+  background: $site-navy;
 }
 
 #main {
@@ -158,25 +225,33 @@ button:focus,
   padding-left: 1.5rem;
 }
 
-.eyebrow {
-  margin: 0 0 1rem;
-  color: $site-orange;
-  font-size: 0.75rem;
+.page__content .eyebrow {
+  margin: 0 0 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.3;
+  letter-spacing: 0.09em;
+  line-height: 1.45;
   text-transform: uppercase;
+}
+
+.page-intro .eyebrow:before {
+  content: "";
+  display: inline-block;
+  width: 1.75rem;
+  margin-right: 0.65rem;
+  vertical-align: middle;
+  border-top: 3px solid $site-orange;
 }
 
 .home-hero {
   margin-bottom: 3.5rem;
   background: $site-navy;
-  color: #f8f4eb;
+  color: $site-paper;
 }
 
 .split-band .eyebrow,
 .home-hero .profile-links a {
-  color: #f6b58b;
+  color: $site-orange-tint;
 }
 
 .home-hero__inner {
@@ -216,14 +291,14 @@ button:focus,
 
 .home-hero h1 {
   margin: 0;
-  color: #fffaf0;
+  color: #fff;
+  letter-spacing: -0.025em;
   font-size: clamp(2.4rem, 4.5vw, 3.8rem);
   line-height: 1.05;
 }
 
 .home-identity p {
   margin: 0.55rem 0 0;
-  color: #e0e8ef;
   font-size: 0.94rem;
   line-height: 1.45;
 }
@@ -231,21 +306,20 @@ button:focus,
 .home-hero .home-hero__lead {
   max-width: 33rem;
   margin: 1.5rem 0;
-  color: #dfe8ea;
   font-size: 1.04rem;
 }
 
 .profile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.15rem;
+  gap: 0.5rem clamp(0.6rem, 3vw, 1.15rem);
   font-size: 0.9rem;
   font-weight: 600;
   text-underline-offset: 0.25em;
 }
 
-.home-hero .site-button,
-.home-group .site-button {
+.page__content .site-button,
+.page__content .cv-download {
   text-decoration: none;
 }
 
@@ -272,19 +346,15 @@ button:focus,
   margin-top: 4.5rem;
 }
 
-.home-page .section-heading h2,
+.section-heading h2,
 .home-group h2,
 .group-lead h2 {
   padding-bottom: 0;
 }
 
-.home-page .research-card h3 {
-  margin-bottom: 0.85rem;
-}
-
 .home-themes .research-grid > div {
   padding-top: 1.25rem;
-  border-top: 2px solid $site-teal;
+  border-top: 3px solid $site-orange;
 }
 
 .home-themes h3 {
@@ -294,7 +364,6 @@ button:focus,
 
 .home-themes p {
   margin: 0;
-  color: $site-muted;
 }
 
 .home-group,
@@ -307,7 +376,7 @@ button:focus,
 
 .home-group {
   background: $site-navy;
-  color: #dfe8ea;
+  color: $site-paper;
 }
 
 .home-group img,
@@ -329,7 +398,7 @@ button:focus,
 }
 
 .home-group h2 {
-  color: #fffaf0;
+  color: #fff;
 }
 
 .group-lead {
@@ -356,9 +425,9 @@ button:focus,
 }
 
 .home-update span {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.28rem;
-  line-height: 1.3;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .home-update:hover span {
@@ -372,39 +441,44 @@ button:focus,
   margin-top: 2rem;
 }
 
+// At normal text sizes use near-black lettering on solid UVA Orange.
 .site-button,
-.btn.site-button {
-  display: inline-block;
-  padding: 0.75rem 1.1rem;
-  border: 1px solid $site-orange;
-  border-radius: 999px;
+.btn.site-button,
+.cv-download {
   background: $site-orange;
-  color: #fffaf4;
-  font-size: 0.92rem;
+  color: #111;
   font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
+  border-radius: 999px;
+}
+
+.site-button {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border: 1px solid $site-orange;
+  font-size: 0.92rem;
+  line-height: 1.3;
 }
 
 .site-button:hover,
-.site-button:active {
-  border-color: #8d3d17;
-  background: #8d3d17;
-  color: #fff;
-  text-decoration: none;
+.site-button:active,
+.cv-download:hover,
+.cv-download:active {
+  border-color: $site-orange-tint;
+  background: $site-orange-tint;
+  color: $site-navy;
 }
 
 .site-button--light,
 .btn.site-button--light {
-  border-color: rgba(255, 250, 244, 0.7);
+  border-color: #fff;
   background: transparent;
-  color: #fffaf4;
+  color: #fff;
 }
 
 .site-button--light:hover,
 .site-button--light:active {
-  border-color: #fffaf4;
-  background: #fffaf4;
+  border-color: #fff;
+  background: #fff;
   color: $site-navy;
 }
 
@@ -431,7 +505,7 @@ button:focus,
   max-width: 40rem;
   margin: 0;
   font-size: clamp(1.9rem, 3.2vw, 3rem);
-  line-height: 1.05;
+  line-height: 1.15;
 }
 
 .section-heading p {
@@ -511,15 +585,13 @@ button:focus,
   align-items: flex-start;
 }
 
-.card-kicker,
-.person-role {
-  margin: 0 0 0.75rem;
-  color: $site-orange;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.35;
-  text-transform: uppercase;
+.page__content .card-kicker,
+.page__content .person-role {
+  margin: 0 0 0.55rem;
+  color: $site-muted;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 .research-card h3,
@@ -529,33 +601,24 @@ button:focus,
 .summary-card h2,
 .summary-card h3,
 .person-card h3 {
-  margin: 0;
-  font-size: 1.4rem;
-  line-height: 1.1;
-}
-
-.research-card p,
-.result-card p,
-.teaching-card p,
-.summary-card p {
-  color: $site-muted;
-}
-
-.research-card .card-kicker,
-.result-card .card-kicker,
-.teaching-card .card-kicker,
-.summary-card .card-kicker {
-  color: $site-orange;
+  margin: 0 0 0.65rem;
+  font-size: 1.35rem;
+  line-height: 1.23;
 }
 
 .research-card p:last-of-type {
   margin-bottom: 1.25rem;
 }
 
-.card-link {
+.page__content .card-link {
   margin-top: auto;
-  font-weight: 700;
+  font-weight: 650;
   text-decoration: none;
+}
+
+.page__content .card-link:hover,
+.page__content .card-link:focus {
+  text-decoration: underline;
 }
 
 .card-link:after {
@@ -575,11 +638,11 @@ button:focus,
 }
 
 .split-band a:not(.site-button) {
-  color: #f6b58b;
+  color: $site-orange-tint;
 }
 
 .article-nav,
-.article-links {
+.page__content .article-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.75rem;
@@ -591,10 +654,9 @@ button:focus,
   margin-bottom: 2.5rem;
 }
 
-.article-meta,
-.page-intro .article-meta {
+.page__content .article-meta {
   color: $site-muted;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 .story-list {
@@ -635,16 +697,12 @@ button:focus,
 }
 
 .story-card h2 a {
-  color: $site-ink;
+  color: $site-navy;
   text-decoration: none;
 }
 
 .story-card h2 a:hover {
   text-decoration: underline;
-}
-
-.story-card__body > p:not(.card-kicker) {
-  color: $site-muted;
 }
 
 .deep-dive-article {
@@ -668,10 +726,16 @@ button:focus,
 }
 
 .paper-figure figcaption {
-  margin-top: 0.8rem;
+  max-width: 42rem;
+  margin: 0.8rem auto 0;
   color: $site-muted;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.page__content figcaption a {
+  color: $site-link;
+  border: 0;
 }
 
 .article-body {
@@ -695,7 +759,7 @@ button:focus,
 .paper-reference {
   margin: 3rem 0 2rem;
   padding: 1.5rem;
-  border-top: 3px solid $site-teal;
+  border-top: 3px solid $site-orange;
   background: $site-card;
 }
 
@@ -725,7 +789,7 @@ button:focus,
 
 .news-item__body .news-item__source {
   margin: 0 0 0.7rem;
-  color: $site-teal;
+  color: $site-muted;
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -739,7 +803,7 @@ button:focus,
 }
 
 .news-item__date {
-  color: $site-orange;
+  color: $site-navy;
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -766,22 +830,18 @@ button:focus,
   grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.7fr);
   gap: 3rem;
   background: $site-navy;
-  color: #f8f4eb;
+  color: $site-paper;
 }
 
 .split-band h2 {
   margin: 0;
-  color: #fffaf0;
+  color: #fff;
   font-size: clamp(1.9rem, 3.2vw, 3rem);
-}
-
-.split-band p {
-  color: #dfe8ea;
 }
 
 .split-band__aside {
   padding-left: 2rem;
-  border-left: 1px solid rgba(255, 250, 240, 0.35);
+  border-left: 1px solid rgba(#fff, 0.35);
 }
 
 .split-band__aside p {
@@ -794,7 +854,7 @@ button:focus,
 }
 
 .result-card {
-  border-top: 4px solid $site-teal;
+  border-top: 4px solid $site-orange;
 }
 
 .result-card h3 {
@@ -804,7 +864,6 @@ button:focus,
 .result-card__source {
   margin-top: 1.25rem;
   margin-bottom: 0;
-  font-family: Georgia, "Times New Roman", serif;
   font-size: 0.95rem;
 }
 
@@ -816,26 +875,25 @@ button:focus,
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.teaching-card h2,
-.teaching-card h3,
-.summary-card h2,
-.summary-card h3 {
-  margin-bottom: 0.65rem;
-}
-
 .editorial-page > .page-intro {
   max-width: 52rem;
 }
 
 .page-intro h1 {
-  margin: 0;
+  margin: 0 0 1rem;
   font-size: clamp(2.5rem, 4.5vw, 4.8rem);
-  line-height: 1;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
-.page-intro p {
-  color: $site-muted;
+.page-intro .lead {
+  max-width: 40rem;
   font-size: 1.15rem;
+}
+
+.research-overview .site-content + .site-content,
+.research-overview .page-intro + .site-content {
+  margin-top: 3rem;
 }
 
 .research-theme {
@@ -857,8 +915,7 @@ button:focus,
 .research-theme__figure figcaption {
   padding-top: 0.75rem;
   color: $site-muted;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
 }
 
 .research-theme__sections {
@@ -869,7 +926,7 @@ button:focus,
 
 .research-theme__sections section {
   padding-top: 1.2rem;
-  border-top: 2px solid $site-teal;
+  border-top: 3px solid $site-orange;
 }
 
 .research-theme__sections h2 {
@@ -902,7 +959,7 @@ button:focus,
   height: 7rem;
   object-fit: cover;
   border-radius: 50%;
-  background: #e1e7e4;
+  background: $site-orange-tint;
 }
 
 .person-card__initial {
@@ -912,7 +969,7 @@ button:focus,
   width: 3.4rem;
   height: 3.4rem;
   color: $site-navy;
-  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 650;
   font-size: 1.3rem;
 }
 
@@ -922,16 +979,18 @@ button:focus,
 
 .person-card p:last-child {
   margin-bottom: 0;
-  color: $site-muted;
 }
 
 .people-section {
   margin-top: 4.5rem;
 }
 
-.people-section > h2 {
-  margin-bottom: 1.4rem;
-  font-size: 2.2rem;
+.people-section > h2,
+.publications-list > h2,
+.news-section > h2 {
+  margin: 3rem 0 1rem;
+  padding-bottom: 0;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
 }
 
 .group-photos figure {
@@ -948,6 +1007,7 @@ button:focus,
 .group-photos figcaption {
   margin: 0;
   color: $site-muted;
+  font-size: 0.95rem;
 }
 
 .people-list {
@@ -961,7 +1021,7 @@ button:focus,
 }
 
 .people-list strong {
-  color: $site-ink;
+  color: $site-navy;
 }
 
 .teaching-grid--wide,
@@ -980,8 +1040,8 @@ button:focus,
 
 .publication-item {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  gap: 1rem;
   padding: 1.5rem 0;
   border-top: 1px solid $site-line;
 }
@@ -991,15 +1051,18 @@ button:focus,
 }
 
 .publication-item__number {
-  color: $site-orange;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.6rem;
+  color: $site-muted;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .publication-item h3 {
   margin: 0;
-  font-size: 1.35rem;
-  line-height: 1.18;
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
 .publication-item p {
@@ -1013,18 +1076,6 @@ button:focus,
   gap: 0.6rem;
   margin: 0.5rem 0 3rem;
   padding: 1rem 1.25rem;
-  border-radius: 999px;
-  background: $site-orange;
-  color: #fffaf4;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.cv-download:hover,
-.cv-download:active {
-  background: #8d3d17;
-  color: #fff;
-  text-decoration: none;
 }
 
 .page__footer {
@@ -1033,7 +1084,7 @@ button:focus,
   padding: 2rem 0;
   background: $site-navy;
   border-top: 0;
-  color: #c9d5d7;
+  color: $site-paper;
   animation: none;
 }
 
@@ -1043,20 +1094,14 @@ button:focus,
   padding: 0 1.5rem;
 }
 
-.page__footer a {
-  color: #f6b58b;
-}
-
-.page__footer .fas,
-.page__footer .fab,
-.page__footer .far,
-.page__footer .fal {
-  color: #f6b58b;
+.page__footer a,
+.page__footer .social-icons i {
+  color: $site-orange-tint;
 }
 
 .page__footer-copyright {
   margin-top: 1rem;
-  color: #9eb0b4;
+  color: $site-line;
 }
 
 @media (max-width: 900px) {
@@ -1114,7 +1159,7 @@ button:focus,
   .split-band__aside {
     padding-top: 1.5rem;
     padding-left: 0;
-    border-top: 1px solid rgba(255, 250, 240, 0.35);
+    border-top: 1px solid rgba(#fff, 0.35);
     border-left: 0;
   }
 
@@ -1174,7 +1219,7 @@ button:focus,
   }
 
   .home-hero .site-button {
-    padding: 0.75rem 0.8rem;
+    padding: 0.75rem 0.6rem;
     font-size: 0.85rem;
   }
 
@@ -1233,13 +1278,39 @@ button:focus,
     padding: 2rem 1.25rem;
   }
 
+  // Keep the portrait beside the name and give the biography the full line.
   .person-card {
-    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 0 1rem;
+    padding: 1rem;
   }
 
-  .person-card__portrait {
-    width: 4.5rem;
-    height: 4.5rem;
+  .person-card > div {
+    display: contents;
+  }
+
+  .person-card__portrait,
+  .person-card__initial {
+    grid-row: 1 / 3;
+    align-self: center;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .person-card .person-role {
+    align-self: end;
+    margin-bottom: 0.25rem;
+    text-wrap: balance;
+  }
+
+  .person-card h3 {
+    margin-bottom: 0;
+  }
+
+  .person-card p:not(.person-role) {
+    grid-column: 1 / -1;
+    margin-top: 0.75rem;
+    margin-bottom: 0;
   }
 
   .people-list {

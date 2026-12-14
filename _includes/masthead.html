@@ -27,7 +27,18 @@
     var button = document.querySelector("#site-nav button");
     var menu = document.getElementById("site-nav-overflow");
     if (!button || !menu) return;
-    // Keep accessibility state aligned when the theme moves links on resize.
+    /* Recheck the space for links when the font loads or the menu button appears. */
+    document.addEventListener("DOMContentLoaded", function() {
+      if (typeof window.updateNav !== "function") return;
+      if (document.fonts) document.fonts.ready.then(window.updateNav);
+      if (window.ResizeObserver) {
+        new ResizeObserver(function() {
+          if (button.offsetWidth) window.updateNav();
+        }).observe(button);
+      }
+    });
+
+    /* Keep accessibility state aligned when the theme moves links on resize. */
     function syncMenuState() {
       var expanded = !menu.classList.contains("hidden");
       button.setAttribute("aria-expanded", expanded ? "true" : "false");
